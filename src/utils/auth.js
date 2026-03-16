@@ -1,15 +1,13 @@
-export const fakeLogin = (email, password) => {
-  // Simulate auth — replace with real Axios call later
+export const fakeLogin = (email, password, role = 'business') => {
   if (email && password && password.length >= 4) {
     try {
       const token = btoa(unescape(encodeURIComponent(email)))
       localStorage.setItem('nexus_token', token)
-      localStorage.setItem('nexus_user', JSON.stringify({ name: email.split('@')[0], email }))
+      localStorage.setItem('nexus_user', JSON.stringify({ name: email.split('@')[0], email, role }))
       return true
     } catch (e) {
-      // fallback token
       localStorage.setItem('nexus_token', 'user_token')
-      localStorage.setItem('nexus_user', JSON.stringify({ name: email.split('@')[0], email }))
+      localStorage.setItem('nexus_user', JSON.stringify({ name: email.split('@')[0], email, role }))
       return true
     }
   }
